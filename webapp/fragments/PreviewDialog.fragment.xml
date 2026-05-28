@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="previewDialog" title="Application Preview" type="Message">
+
+        <List>
+            <ObjectListItem title="Name" intro="{previewData>/name}" />
+            <ObjectListItem title="Email" intro="{previewData>/email}" />
+            <ObjectListItem title="Mobile" intro="{previewData>/mobile}" />
+            <ObjectListItem title="City" intro="{previewData>/city}" />
+            <ObjectListItem title="State" intro="{previewData>/state}" />
+            <ObjectListItem title="Skills" intro="{previewData>/skills}" />
+            <ObjectListItem title="Languages" intro="{previewData>/languages}" />
+            <ObjectListItem title="Education" intro="{previewData>/education}" />
+            <ObjectListItem title="University" intro="{previewData>/university}" />
+            <ObjectListItem title="Resume File" intro="{previewData>/resume}" />
+        </List>
+
+       
+        <beginButton>
+            <Button text="Submit" press=".onWizardCompleted" />
+        </beginButton>
+
+        <endButton>
+            <Button text="Cancel" press=".onClosePreview"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

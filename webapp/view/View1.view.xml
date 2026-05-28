@@ -1,0 +1,200 @@
+<mvc:View
+controllerName="wizardapp.controller.View1"
+xmlns:mvc="sap.ui.core.mvc"
+xmlns="sap.m"
+xmlns:l="sap.ui.layout"
+xmlns:form="sap.ui.layout.form"
+xmlns:u="sap.ui.unified"
+xmlns:core="sap.ui.core">
+
+
+<Page title="Job Application Wizard">
+    <content>
+
+        <Wizard id="wizard" complete="onWizardCompleted" >
+
+            <!-- STEP 1 -->
+            <WizardStep id="step1" title="Disclaimer" validated="true">
+            <HBox class="sapUiMediumMargin">
+                    <Text text="Load Prefilled Personal Details:"/>
+                    <Switch id="loadSwitch" change="onSwitchChange" class="sapUiSmallMarginBegin"/>
+                </HBox>
+                <VBox>
+                    <Text text="Kindly read the terms and conditions before continuing."/>
+                    <Button text="Previous" enabled="false"/>
+                </VBox>
+            </WizardStep>
+
+            <!-- STEP 2 -->
+            <WizardStep id="step2" title="Accept Terms" validated="true">
+                <VBox class="sapUiSmallMargin" renderType="Bare">
+                    
+                    <!-- Instruction Header -->
+                    <Text text="Please read and accept the terms and conditions before proceeding. Note the following points:" 
+                          wrapping="true"
+                          class="sapUiSmallMarginBottom sapUiMediumMarginTop"/>
+
+                    <!-- Terms / Points -->
+                    <Text text="• Ensure all personal and professional information provided is accurate." wrapping="true"/>
+                    <Text text="• Verify your contact details including email and mobile number." wrapping="true"/>
+                    <Text text="• Review your educational qualifications and skill set carefully." wrapping="true"/>
+                    <Text text="• Upload the required documents, including your updated resume, in the correct format." wrapping="true"/>
+                    <Text text="• Acceptance of terms indicates your agreement to the recruitment policies of TCS IT." wrapping="true"/>
+
+                    <!-- Optional Notification / Reminder -->
+                    <FeedContent
+                        contentText="Reminder: Review all sections carefully to ensure accurate information is submitted."
+                        subheader="Important Notice"
+                        class="sapUiSmallMarginBottom"/>
+
+                    <!-- Accept Checkbox -->
+                    <CheckBox
+                        text="I accept the terms and conditions"
+                        select="onSelectTerms"
+                        class="sapUiMediumMarginBottom"/>
+
+                    <!-- Previous Button -->
+                    <Button
+                        text="Previous"
+                        type="Ghost"
+                        press="onPreviousStep"
+                        class="sapUiMediumMarginTop"/>
+                </VBox>
+            </WizardStep>
+
+            <!-- STEP 3 -->
+            <WizardStep id="step3" title="Personal Information" validated="true">
+                    <VBox class="sapUiMediumMargin">
+
+                        <form:SimpleForm
+                            id="personalForm"
+                            layout="ResponsiveGridLayout"
+                            editable="true"
+                            visible="false">
+
+                            <core:Title text="Personal Details"/>
+
+                            <Label text="Name"/>
+                            <Input id="nameId" value="{formModel>/name}"/>
+
+                            <Label text="Mobile"/>
+                            <Input id="mobileId" value="{formModel>/mobile}"/>
+
+                            <Label text="Email"/>
+                            <Input id="emailId" value="{formModel>/email}"/>
+
+                            <core:Title text="Job Preferences"/>
+
+                            <Label text="City"/>
+                            <ComboBox id="cityId" selectedKey="{formModel>/city}">
+                                <core:Item key="Hyderabad" text="Hyderabad"/>
+                                <core:Item key="Bangalore" text="Bangalore"/>
+                                <core:Item key="Noida" text="Noida"/>
+                            </ComboBox>
+
+                            <Label text="State"/>
+                            <ComboBox id="stateId" selectedKey="{formModel>/state}">
+                                <core:Item key="TS" text="Telangana"/>
+                                <core:Item key="AP" text="AP"/>
+                            </ComboBox>
+
+                        </form:SimpleForm>
+
+                        <Button text="Validate And Next" press="onStep3Validate" class="sapUiSmallMarginTop"/>
+                        <Button text="Previous" type="Ghost" press="onPreviousStep"/>
+
+                    </VBox>
+                </WizardStep>
+
+            <!-- STEP 4 — Skills -->
+            <WizardStep id="skillsStep" title="Skills Information" validated="true">
+                <VBox>
+                    <form:SimpleForm
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="3" labelSpanL="3" labelSpanM="4" labelSpanS="12"
+                        columnsXL="2" columnsL="2" columnsM="1">
+
+                        <Label text="Technical Skills"/>
+                        <MultiComboBox id="skillsId" selectionChange="onSkillsValidate">
+                            <core:Item key="js" text="JavaScript"/>
+                            <core:Item key="ui5" text="SAP UI5"/>
+                            <core:Item key="java" text="Java"/>
+                            <core:Item key="python" text="Python"/>
+                            <core:Item key="sql" text="SQL"/>
+                            <core:Item key="cloud" text="Cloud Basics"/>
+                        </MultiComboBox>
+
+                        <Label text="Languages Known"/>
+                        <MultiComboBox id="languagesId" selectionChange="onSkillsValidate">
+                            <core:Item key="en" text="English"/>
+                            <core:Item key="hi" text="Hindi"/>
+                            <core:Item key="te" text="Telugu"/>
+                            <core:Item key="ta" text="Tamil"/>
+                            <core:Item key="ka" text="Kannada"/>
+                        </MultiComboBox>
+
+                    </form:SimpleForm>
+
+                    <Button text="Previous" press="onPreviousStep"/>
+                </VBox>
+            </WizardStep>
+            
+
+            <!-- STEP 5 — Education -->
+            <WizardStep id="educationStep" title="Education Details" validated="false">
+                <VBox>
+                    <form:SimpleForm>
+
+                        <Label text="Education Level"/>
+                        <ComboBox id="educationLevel" selectionChange="onEducationValidate">
+                            <core:Item key="10" text="10th Standard"/>
+                            <core:Item key="12" text="12th Standard"/>
+                            <core:Item key="diploma" text="Diploma"/>
+                            <core:Item key="ug" text="Under Graduate (UG)"/>
+                            <core:Item key="pg" text="Post Graduate (PG)"/>
+                            <core:Item key="phd" text="PhD"/>
+                        </ComboBox>
+
+                        <Label text="University"/>
+                        <ComboBox id="university" selectionChange="onEducationValidate">
+                            <core:Item key="jntu" text="JNTU"/>
+                            <core:Item key="ou" text="Osmania University"/>
+                            <core:Item key="vtu" text="VTU"/>
+                            <core:Item key="anna" text="Anna University"/>
+                            <core:Item key="delhi" text="Delhi University"/>
+                            <core:Item key="manipal" text="Manipal Academy"/>
+                            <core:Item key="amity" text="Amity University"/>
+                        </ComboBox>
+
+                        <Label text="Upload Resume"/>
+                        <u:FileUploader
+                            id="resumeUploader"
+                            change="onEducationValidate"
+                            fileType="pdf,doc,docx"
+                            placeholder="Choose your resume"
+                            uploadOnChange="false"/>
+
+                    </form:SimpleForm>
+
+                    <Button text="Previous" press="onPreviousStep"/>
+                </VBox>
+            </WizardStep>
+
+            <!-- STEP 6 -->
+            <WizardStep id="step5" title="Confirmation" validated="false"> <VBox> <Text text="Please confirm and submit your application."/> 
+            </VBox> </WizardStep>
+
+        </Wizard>
+
+    </content>
+</Page>
+
+
+</mvc:View>
+
+
+
+
+
+
+

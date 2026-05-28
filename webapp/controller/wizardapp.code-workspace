@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"name": "file_uploader",
+			"path": "../../../file_uploader"
+		}
+	],
+	"settings": {}
+}
